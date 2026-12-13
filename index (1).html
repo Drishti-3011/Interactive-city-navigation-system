@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>City Navigation System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-icon">⌖</span><div><b>MetroPath</b><small>City Navigation System</small></div></div>
+  <div class="top-right"><span class="live-dot"></span> Interactive demo <span class="pill">GRAPH + ALGORITHMS</span></div>
+</header>
+<main class="shell">
+  <section class="hero">
+    <div><p class="eyebrow">SMART CITY ROUTING / ALGORITHM LAB</p><h1>Find your way through<br><em>the city.</em></h1>
+    <p class="sub">Explore connected locations, calculate shortest paths, rank routes, and search destinations using classic algorithms.</p></div>
+    <div class="hero-stat"><span>LOCATIONS IN NETWORK</span><strong id="locationCount">10</strong><small>Connected city nodes</small></div>
+  </section>
+
+  <section class="stats">
+    <article class="stat"><span>LOCATIONS</span><b id="statLocations">10</b><small>Graph vertices</small></article>
+    <article class="stat"><span>ROADS</span><b id="statRoads">14</b><small>Weighted edges</small></article>
+    <article class="stat"><span>SHORTEST DISTANCE</span><b id="statDistance">—</b><small id="statRoute">Run a route search</small></article>
+    <article class="stat"><span>LAST SEARCH TIME</span><b id="statTime">—</b><small>Algorithm runtime</small></article>
+  </section>
+
+  <section class="layout">
+    <div class="main-col">
+      <article class="panel">
+        <div class="panel-head"><div><p class="eyebrow">01 / GRAPH NAVIGATION</p><h2>Plan a route</h2></div><span class="tag">DIJKSTRA</span></div>
+        <p class="muted">Choose your starting point and destination. The system calculates the minimum-distance path through the weighted graph.</p>
+        <div class="form-grid">
+          <label>START LOCATION<select id="start"></select></label>
+          <label>DESTINATION<select id="end"></select></label>
+        </div>
+        <button class="primary" id="findRoute">Find shortest route <span>→</span></button>
+        <div id="routeResult" class="result-box placeholder">Your shortest route and total distance will appear here.</div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head"><div><p class="eyebrow">02 / CITY NETWORK</p><h2>Road map</h2></div><span class="tag">ADJACENCY LIST</span></div>
+        <p class="muted">Each point is a location. Lines represent roads; their labels show distance in kilometres.</p>
+        <div class="map-wrap"><svg id="cityMap" viewBox="0 0 720 360" role="img" aria-label="Schematic city road network"></svg></div>
+        <div class="legend"><span><i class="node-key"></i> Location</span><span><i class="edge-key"></i> Road / distance</span><span><i class="route-key"></i> Selected shortest route</span></div>
+        <div class="network-list"><h3>Adjacency list</h3><div id="adjacency"></div></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head"><div><p class="eyebrow">03 / ROUTE RANKING</p><h2>Sort available routes</h2></div><span class="tag">MERGE + QUICK SORT</span></div>
+        <p class="muted">Compare example route options and sort them by a chosen metric using two different sorting algorithms.</p>
+        <div class="toolbar"><label>SORT BY<select id="sortMetric"><option value="distance">Distance</option><option value="time">Travel time</option><option value="stops">Intermediate stops</option></select></label>
+        <label>ALGORITHM<select id="sortAlgorithm"><option value="merge">Merge Sort</option><option value="quick">Quick Sort</option></select></label><button class="secondary" id="sortRoutes">Sort routes</button></div>
+        <div id="sortInfo" class="sort-info">Choose a metric and algorithm, then sort the sample routes.</div>
+        <div class="table-scroll"><table><thead><tr><th>ROUTE</th><th>DISTANCE</th><th>TIME</th><th>STOPS</th></tr></thead><tbody id="routeTable"></tbody></table></div>
+      </article>
+    </div>
+
+    <aside class="side-col">
+      <article class="panel">
+        <div class="panel-head"><div><p class="eyebrow">04 / DESTINATION LOOKUP</p><h2>Search places</h2></div><span class="tag">STRING MATCHING</span></div>
+        <p class="muted">Find destinations by typing any part of their name. Compare brute force and Rabin-Karp matching.</p>
+        <label>DESTINATION NAME<input id="searchText" placeholder="Try “park” or “central”" autocomplete="off"></label>
+        <label>SEARCH ALGORITHM<select id="searchAlgorithm"><option value="both">Compare both algorithms</option><option value="brute">Brute Force</option><option value="rk">Rabin-Karp</option></select></label>
+        <button class="secondary full" id="searchPlaces">Search destinations</button>
+        <div id="searchResult" class="result-box placeholder">Matching destinations will appear here.</div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head"><div><p class="eyebrow">05 / GRAPH EDITOR</p><h2>Grow the city</h2></div><span class="tag">LIVE UPDATES</span></div>
+        <p class="muted">Add a location, then connect it to another location with a road distance.</p>
+        <label>NEW LOCATION<input id="newLocation" placeholder="e.g. Riverfront"></label>
+        <button class="secondary full" id="addLocation">Add location</button>
+        <div class="divider"></div>
+        <label>CONNECT FROM<select id="roadFrom"></select></label>
+        <label>CONNECT TO<select id="roadTo"></select></label>
+        <label>ROAD DISTANCE (KM)<input id="roadDistance" type="number" min="0.1" step="0.1" placeholder="e.g. 3.5"></label>
+        <button class="secondary full" id="addRoad">Build road</button>
+        <p id="editMessage" class="message"></p>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head"><div><p class="eyebrow">06 / ALGORITHM NOTES</p><h2>How it works</h2></div></div>
+        <div class="concept"><b>01 · Adjacency list</b><p>Stores each location with its neighbouring locations and road weights.</p></div>
+        <div class="concept"><b>02 · Dijkstra</b><p>Repeatedly visits the closest unvisited node to find a minimum-distance path.</p></div>
+        <div class="concept"><b>03 · Sorting</b><p>Merge Sort divides and merges; Quick Sort partitions around a pivot.</p></div>
+        <div class="concept"><b>04 · Pattern matching</b><p>Brute Force checks each position. Rabin-Karp uses rolling hashes and verifies matches.</p></div>
+      </article>
+    </aside>
+  </section>
+  <footer>METROPATH · EDUCATIONAL CITY ROUTING DEMO <span>Distances and routes are illustrative sample data.</span></footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
